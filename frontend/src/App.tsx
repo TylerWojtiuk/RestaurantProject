@@ -1,4 +1,4 @@
-import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Link, Route, Routes, useLocation } from "react-router-dom";
 import Home from "./pages/Home";
 import Restaurants from "./pages/Restaurants";
 import RestaurantMenu from "./pages/RestaurantMenu";
@@ -11,10 +11,23 @@ import NotFound from "./pages/NotFound";
 export default function App() {
   return (
     <BrowserRouter>
-      <nav>
-        <Link to="/">Home</Link> <Link to="/restaurants">Restaurants</Link>{" "}
-        <Link to="/cart">Cart</Link> <Link to="/login">Login</Link>
-      </nav>
+      <AppContent />
+    </BrowserRouter>
+  );
+}
+
+function AppContent() {
+  const location = useLocation();
+  const showNavigation = location.pathname !== "/login";
+
+  return (
+    <>
+      {showNavigation && (
+        <nav>
+          <Link to="/">Home</Link> <Link to="/restaurants">Restaurants</Link>{" "}
+          <Link to="/cart">Cart</Link> <Link to="/login">Login</Link>
+        </nav>
+      )}
       {/* TODO: protect /cart and /checkout once AuthContext exists */}
       <Routes>
         <Route path="/" element={<Home />} />
@@ -26,6 +39,6 @@ export default function App() {
         <Route path="/checkout" element={<Checkout />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
-    </BrowserRouter>
+    </>
   );
 }
