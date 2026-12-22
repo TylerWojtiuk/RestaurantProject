@@ -4,6 +4,7 @@ export interface Restaurant {
     cuisine: string;
     category: string;
     rating: number;
+    description?: string;
     deliveryMin: number;
     deliveryMax: number;
     deliveryFee: number;
