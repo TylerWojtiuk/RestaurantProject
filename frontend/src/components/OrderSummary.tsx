@@ -5,7 +5,7 @@ const DELIVERY_FEE = 2.49;
 const SERVICE_FEE = 1.6;
 const money = (n: number) => `$${n.toFixed(2)}`;
 
-export default function OrderSummary({ items, children }: { items: CartItem[]; children?: ReactNode }) {
+export default function OrderSummary({ items, children, showItems = true }: { items: CartItem[]; children?: ReactNode; showItems?: boolean }) {
   const subtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
   const rows: [string, number][] = [
     ["Subtotal", subtotal],
@@ -15,13 +15,13 @@ export default function OrderSummary({ items, children }: { items: CartItem[]; c
   return (
     <aside className="card summary">
       <h2>Order summary</h2>
-      {items.map((i) => (
+      {showItems && items.map((i) => (
         <p className="row muted" key={i.id}>
           <span>{i.quantity} × {i.name}</span>
           <span>{money(i.price * i.quantity)}</span>
         </p>
       ))}
-      <hr />
+      {showItems && <hr />}
       {rows.map(([label, value]) => (
         <p className="row" key={label}><span>{label}</span><span>{money(value)}</span></p>
       ))}
