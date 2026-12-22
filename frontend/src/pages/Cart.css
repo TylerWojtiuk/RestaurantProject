@@ -1,0 +1,9 @@
+.item { display:flex; gap:12px; margin-bottom:10px; }
+.item img, .thumb { width:68px; height:68px; flex:none; object-fit:cover; border-radius:8px; background:var(--line); }
+.item h3 { margin:0; }
+.item button { background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:4px 10px; cursor:pointer; }
+.item button:disabled { opacity:.4; }
+.qty { margin:0 10px; }
+.side { margin-left:auto; display:flex; flex-direction:column; justify-content:space-between; align-items:flex-end; }
+.item .remove { border:0; background:none; color:var(--pink); }
+.bar a.checkout-link, a.checkout-link { display:block; text-align:center; color:#121212; }

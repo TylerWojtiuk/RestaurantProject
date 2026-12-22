@@ -3,13 +3,15 @@ import { CartItem } from "../types/order";
 
 // Sample items so Checkout works before the Cart feature is built.
 const sample: CartItem[] = [
-  { id: 1, name: "Double Smash", price: 12.5, quantity: 1 },
-  { id: 2, name: "Parmesan Fries", price: 5.5, quantity: 1 },
+  { id: 1, name: "Double Smash", price: 12.5, quantity: 1, description: "Smashed beef, American cheese and pickles." },
+  { id: 2, name: "Parmesan Fries", price: 5.5, quantity: 1, description: "Crinkle cut fries with parmesan and parsley." },
 ];
 
 interface CartValue {
   items: CartItem[];
   clearCart: () => void;
+  updateQuantity: (id: number, quantity: number) => void;
+  removeItem: (id: number) => void;
 }
 
 const CartContext = createContext<CartValue | null>(null);
@@ -26,8 +28,12 @@ function load(): CartItem[] {
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>(load);
   useEffect(() => localStorage.setItem("cart", JSON.stringify(items)), [items]);
+  const updateQuantity = (id: number, quantity: number) =>
+    setItems((all) => all.map((i) => (i.id === id ? { ...i, quantity: Math.max(1, quantity) } : i)));
+  const removeItem = (id: number) => setItems((all) => all.filter((i) => i.id !== id));
+
   return (
-    <CartContext.Provider value={{ items, clearCart: () => setItems([]) }}>
+    <CartContext.Provider value={{ items, clearCart: () => setItems([]), updateQuantity, removeItem }}>
       {children}
     </CartContext.Provider>
   );
