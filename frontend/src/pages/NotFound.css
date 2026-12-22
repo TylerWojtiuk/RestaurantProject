@@ -1,0 +1,6 @@
+.not-found { text-align: center; }
+.not-found .card { padding: 40px 18px; }
+.not-found .code { margin: 0; color: var(--pink); font-size: 7rem; font-weight: 800; line-height: 1.1; }
+.not-found h1 { margin-top: 8px; }
+.not-found .home-link { display: inline-block; padding: 12px 16px; border-radius: 8px; background: var(--pink); color: #121212; font-weight: 700; }
+.not-found .caption { font-size: .7rem; font-weight: 700; text-transform: uppercase; margin-top: 20px; }

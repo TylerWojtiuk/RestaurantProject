@@ -12,36 +12,36 @@ import Checkout from "./pages/Checkout";
 import NotFound from "./pages/NotFound";
 
 export default function App() {
-    return (
-        <CartProvider>
-            <BrowserRouter>
-                <AppContent />
-            </BrowserRouter>
-        </CartProvider>
-    );
+  return (
+    <CartProvider>
+      <BrowserRouter>
+        <AppContent />
+      </BrowserRouter>
+    </CartProvider>
+  );
 }
 
 function AppContent() {
-    const location = useLocation();
-    const showNavigation = location.pathname !== "/login";
+  const location = useLocation();
+  const showNavigation = location.pathname !== "/login";
 
-    return (
-        <>
-            {showNavigation && <Navbar />}
+  return (
+    <>
+      {showNavigation && <Navbar />}
 
-            {/* TODO: protect /cart and /checkout once AuthContext exists */}
-            <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/restaurants" element={<Restaurants />} />
-                <Route path="/restaurants/:id" element={<RestaurantMenu />} />
-                <Route path="/dishes/:id" element={<DishDetails />} />
-                <Route path="/login" element={<Login />} />
-                <Route path="/cart" element={<Cart />} />
-                <Route path="/checkout" element={<Checkout />} />
-                <Route path="*" element={<NotFound />} />
-            </Routes>
+      {/* TODO: protect /cart and /checkout once AuthContext exists */}
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/restaurants" element={<Restaurants />} />
+        <Route path="/restaurants/:id" element={<RestaurantMenu />} />
+        <Route path="/dishes/:id" element={<DishDetails />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
 
-            {showNavigation && <Footer />}
-        </>
-    );
+      {showNavigation && <Footer />}
+    </>
+  );
 }
