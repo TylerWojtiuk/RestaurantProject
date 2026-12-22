@@ -9,6 +9,7 @@ const sample: CartItem[] = [
 
 interface CartValue {
   items: CartItem[];
+  addItem: (item: CartItem) => void;
   clearCart: () => void;
   updateQuantity: (id: number, quantity: number) => void;
   removeItem: (id: number) => void;
@@ -28,12 +29,19 @@ function load(): CartItem[] {
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>(load);
   useEffect(() => localStorage.setItem("cart", JSON.stringify(items)), [items]);
+  // Adding a dish that's already in the cart raises its quantity
+  const addItem = (item: CartItem) =>
+    setItems((all) =>
+      all.some((i) => i.id === item.id)
+        ? all.map((i) => (i.id === item.id ? { ...i, quantity: i.quantity + item.quantity } : i))
+        : [...all, item]
+    );
   const updateQuantity = (id: number, quantity: number) =>
     setItems((all) => all.map((i) => (i.id === id ? { ...i, quantity: Math.max(1, quantity) } : i)));
   const removeItem = (id: number) => setItems((all) => all.filter((i) => i.id !== id));
 
   return (
-    <CartContext.Provider value={{ items, clearCart: () => setItems([]), updateQuantity, removeItem }}>
+    <CartContext.Provider value={{ items, addItem, clearCart: () => setItems([]), updateQuantity, removeItem }}>
       {children}
     </CartContext.Provider>
   );
