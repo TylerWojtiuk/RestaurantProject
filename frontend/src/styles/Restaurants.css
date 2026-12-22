@@ -37,7 +37,7 @@
     font: inherit;
     font-size: 14px;
     padding: 17px 0;
-    utline: none;
+    outline: none;
 }
 .restaurant-search input::placeholder { color: var(--nb-muted); }
 .restaurant-search:focus-within { outline: 2px solid var(--nb-accent); }
