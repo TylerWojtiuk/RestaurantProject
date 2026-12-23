@@ -1,0 +1,243 @@
+/* Restaurant menu page */
+
+.restaurant-menu-page {
+    --menu-background: #151515;
+    --menu-surface: #1e1e1e;
+    --menu-border: #353535;
+    --menu-accent: #f51c80;
+    --menu-text: #f5f5f5;
+    --menu-muted: #aaaaaa;
+
+    background-color: var(--menu-background);
+    color: var(--menu-text);
+
+    min-height: 100vh;
+    padding: 40px 48px;
+    box-sizing: border-box;
+}
+
+
+/* Menu heading */
+
+.restaurant-menu-page .menu-heading {
+    font-size: 28px;
+    font-weight: 700;
+    margin-top: 32px;
+    margin-bottom: 20px;
+}
+
+
+/* Search bar */
+
+.restaurant-menu-page .menu-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 15px 18px;
+
+    background-color: var(--menu-surface);
+    border: 1px solid var(--menu-border);
+    border-radius: 12px;
+
+    box-sizing: border-box;
+    margin-bottom: 12px;
+
+    transition: border-color 0.2s ease;
+}
+
+.restaurant-menu-page .menu-search:focus-within {
+    border-color: var(--menu-accent);
+}
+
+.restaurant-menu-page .menu-search-icon {
+    color: var(--menu-muted);
+    flex-shrink: 0;
+}
+
+.restaurant-menu-page .menu-search input {
+    width: 100%;
+    min-width: 0;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    color: var(--menu-text);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.restaurant-menu-page .menu-search input::placeholder {
+    color: var(--menu-muted);
+}
+
+
+/* Filter container */
+
+.restaurant-menu-page .menu-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-bottom: 32px;
+}
+
+
+/* Filter buttons */
+
+.restaurant-menu-page .menu-filter-button {
+    background-color: var(--menu-surface);
+    color: var(--menu-text);
+
+    border: 1px solid var(--menu-border);
+    border-radius: 24px;
+
+    padding: 11px 16px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+
+/* Filter button hover */
+
+.restaurant-menu-page .menu-filter-button:hover {
+    background-color: #303030;
+    border-color: #555555;
+}
+
+
+/* Selected filter */
+
+.restaurant-menu-page .menu-filter-button.active {
+    background-color: var(--menu-accent);
+    border-color: var(--menu-accent);
+    color: #151515;
+}
+
+.restaurant-menu-page .menu-filter-button.active:hover {
+    background-color: #ff4097;
+    border-color: #ff4097;
+}
+
+
+/* Sorting dropdown */
+
+.restaurant-menu-page .menu-sort-select {
+    background-color: var(--menu-surface);
+    color: var(--menu-text);
+
+    border: 1px solid var(--menu-border);
+    border-radius: 24px;
+
+    padding: 11px 16px;
+    min-width: 200px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    color-scheme: dark;
+}
+
+.restaurant-menu-page .menu-sort-select:hover {
+    border-color: #555555;
+}
+
+.restaurant-menu-page .menu-sort-select option {
+    background-color: var(--menu-surface);
+    color: var(--menu-text);
+}
+
+
+/* Keyboard focus */
+
+.restaurant-menu-page .menu-filter-button:focus-visible,
+.restaurant-menu-page .menu-sort-select:focus-visible,
+.restaurant-menu-page .menu-reset-button:focus-visible {
+    outline: 2px solid var(--menu-accent);
+    outline-offset: 3px;
+}
+
+
+/* Results container */
+
+.restaurant-menu-page .menu-results {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 16px;
+}
+
+.restaurant-menu-page .menu-results p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* Reset filters button */
+
+.restaurant-menu-page .menu-reset-button {
+    background: transparent;
+    border: none;
+
+    color: var(--menu-muted);
+
+    font-family: inherit;
+    font-size: 13px;
+
+    padding: 6px 0;
+    cursor: pointer;
+}
+
+.restaurant-menu-page .menu-reset-button:hover {
+    color: var(--menu-accent);
+}
+
+
+/* Responsive design */
+
+@media (max-width: 768px) {
+
+    .restaurant-menu-page {
+        padding: 24px 20px;
+    }
+
+    .restaurant-menu-page .menu-heading {
+        font-size: 24px;
+    }
+
+    .restaurant-menu-page .menu-controls {
+        gap: 8px;
+    }
+
+    .restaurant-menu-page .menu-filter-button {
+        padding: 10px 14px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .restaurant-menu-page {
+        padding: 20px 16px;
+    }
+
+    .restaurant-menu-page .menu-sort-select {
+        width: 100%;
+    }
+}
