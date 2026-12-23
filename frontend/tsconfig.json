@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "target": "es5",
+    "ignoreDeprecations": "6.0", //added to ignore some error vscode visual error
     "lib": [
       "dom",
       "dom.iterable",
@@ -14,7 +15,8 @@
     "forceConsistentCasingInFileNames": true,
     "noFallthroughCasesInSwitch": true,
     "module": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
+    // "moduleResolution": "node", //added to ignore some error vscode visual error
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
