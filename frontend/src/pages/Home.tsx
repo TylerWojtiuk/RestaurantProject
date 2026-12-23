@@ -1,12 +1,43 @@
 import { Link } from "react-router-dom";
-import { restaurants } from "../data/restaurantData";
+
+import { useState, useEffect } from "react";
+import { getAllRestaurants } from "../services/restaurantService";
+import type { Restaurant } from "../types/Restaurant";
+
 import RestaurantCard from "../components/RestaurantCard";
 import heroBg from "../assets/restaurants/smash-club.jpg";
 import "../styles/Home.css";
 
 export default function Home() {
-  const topRated = [...restaurants].sort((a, b) => b.rating - a.rating).slice(0, 3);
-  const nearestRestaurants = [...restaurants].sort((a, b) => a.deliveryMin - b.deliveryMin).slice(0, 3);
+
+  const [restaurants, setRestaurants] = useState<Restaurant[]>([]);
+
+  useEffect(() => {
+
+    const loadRestaurants = async () => {
+      try {
+        const data = await getAllRestaurants();
+        setRestaurants(data);
+      } catch (error) {
+        console.error("Error loading restaurants:", error);
+      }
+    };
+
+    loadRestaurants();
+
+  }, []);
+
+  // Get top-rated restaurants
+  const topRated = [...restaurants]
+      .sort((a, b) => b.rating - a.rating)
+      .slice(0, 3);
+
+  // Get fastest delivery restaurants
+  const nearestRestaurants = [...restaurants]
+      .sort((a, b) => a.deliveryMin - b.deliveryMin)
+      .slice(0, 3);
+
+
   const steps = [
     { number: "01", title: "Find your flavor.", description: "Explore local restaurants and discover a dish worth craving." },
     { number: "02", title: "Make it yours.", description: "Choose your favorites and build your order." },
@@ -42,7 +73,18 @@ export default function Home() {
                 <Link to="/restaurants?sort=rating" className="view-all-btn">View all <span aria-hidden="true">→</span></Link>
               </div>
               <div className="restaurant-showcase-grid">
-                {topRated.map((restaurant) => <RestaurantCard key={restaurant.id} restaurant={restaurant} />)}
+                {topRated.map((restaurant) => (
+                    <Link
+                        key={restaurant.id}
+                        to={`/restaurants/${restaurant.id}`}
+                        style={{
+                          color: "inherit",
+                          textDecoration: "none"
+                        }}
+                    >
+                      <RestaurantCard restaurant={restaurant} />
+                    </Link>
+                ))}
               </div>
             </div>
           </section>
@@ -54,7 +96,18 @@ export default function Home() {
                 <Link to="/restaurants?sort=time" className="view-all-btn">View all <span aria-hidden="true">→</span></Link>
               </div>
               <div className="restaurant-showcase-grid">
-                {nearestRestaurants.map((restaurant) => <RestaurantCard key={restaurant.id} restaurant={restaurant} />)}
+                {nearestRestaurants.map((restaurant) => (
+                    <Link
+                        key={restaurant.id}
+                        to={`/restaurants/${restaurant.id}`}
+                        style={{
+                          color: "inherit",
+                          textDecoration: "none"
+                        }}
+                    >
+                      <RestaurantCard restaurant={restaurant} />
+                    </Link>
+                ))}
               </div>
             </div>
           </section>
