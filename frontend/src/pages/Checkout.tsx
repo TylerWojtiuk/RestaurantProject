@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import FormInput from "../components/FormInput";
 import OrderSummary from "../components/OrderSummary";
 import { useCart } from "../context/CartContext";
@@ -10,28 +10,28 @@ import { DeliveryDetails } from "../types/order";
 export default function Checkout() {
   const { items, clearCart } = useCart();
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<DeliveryDetails>();
-  const [placed, setPlaced] = useState(false);
   const [failed, setFailed] = useState(false);
+  const navigate = useNavigate();
 
   const onSubmit = async (details: DeliveryDetails) => {
     setFailed(false);
     try {
-      await placeOrder(details, items);
+      const order = await placeOrder(details, items);
+      navigate("/order-confirmed", { replace: true, state: { orderId: order.id } });
       clearCart();
-      setPlaced(true);
     } catch {
       setFailed(true);
     }
   };
 
-  if (placed || items.length === 0) {
-    return (
-      <main className="page">
-        <h1>{placed ? "Order placed" : "Your cart is empty"}</h1>
-        <Link to="/restaurants">Browse restaurants</Link>
-      </main>
-    );
-  }
+  if (items.length === 0) {
+  return (
+    <main className="page">
+      <h1>Your cart is empty</h1>
+      <Link to="/restaurants">Browse restaurants</Link>
+    </main>
+  );
+}
 
   const required = (message: string) => ({ required: message });
 

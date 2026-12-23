@@ -10,6 +10,8 @@ import Login from "./pages/Login";
 import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
 import NotFound from "./pages/NotFound";
+import OrderConfirmed from "./pages/OrderConfirmed";
+
 
 export default function App() {
   return (
@@ -39,6 +41,7 @@ function AppContent() {
         <Route path="/cart" element={<Cart />} />
         <Route path="/checkout" element={<Checkout />} />
         <Route path="*" element={<NotFound />} />
+        <Route path="/order-confirmed" element={<OrderConfirmed />} />
       </Routes>
 
       {showNavigation && <Footer />}
