@@ -76,6 +76,7 @@
       "category": "Mains",
       "veg": false,
       "description": "Smashed beef, American cheese and pickles.",
+      "image": "/images/dishes/double-smash.png",
       "ingredients": [
         "Beef",
         "American cheese",
@@ -91,6 +92,7 @@
       "category": "Sides",
       "veg": true,
       "description": "Crinkle cut fries with parmesan and parsley.",
+      "image": "/images/dishes/parmesan-fries.png",
       "ingredients": [
         "Potato",
         "Parmesan",
@@ -105,6 +107,7 @@
       "category": "Mains",
       "veg": false,
       "description": "Fried chicken with hot honey and slaw.",
+      "image": "/images/dishes/hot-honey-chicken.png",
       "ingredients": [
         "Chicken",
         "Hot honey",
@@ -120,6 +123,7 @@
       "category": "Mains",
       "veg": true,
       "description": "Tomato, mozzarella and basil.",
+      "image": "/images/dishes/margherita-pizza.png",
       "ingredients": [
         "Dough",
         "Tomato",
@@ -135,6 +139,7 @@
       "category": "Mains",
       "veg": false,
       "description": "Pepperoni and mozzarella.",
+      "image": "/images/dishes/pepperoni-pizza.png",
       "ingredients": [
         "Dough",
         "Tomato",
@@ -150,6 +155,7 @@
       "category": "Sides",
       "veg": true,
       "description": "Buttery knots with marinara.",
+      "image": "/images/dishes/garlic-knots.png",
       "ingredients": [
         "Dough",
         "Garlic",
@@ -165,6 +171,7 @@
       "category": "Mains",
       "veg": false,
       "description": "Chicken, egg and chili broth.",
+      "image": "/images/dishes/spicy-chicken-ramen.png",
       "ingredients": [
         "Noodles",
         "Chicken",
@@ -180,6 +187,7 @@
       "category": "Sides",
       "veg": true,
       "description": "Pan fried vegetable dumplings.",
+      "image": "/images/dishes/vegetable-gyoza.png",
       "ingredients": [
         "Cabbage",
         "Mushroom",
@@ -194,6 +202,7 @@
       "category": "Mains",
       "veg": false,
       "description": "Grilled steak with onion and cilantro.",
+      "image": "/images/dishes/carne-asada-tacos.png",
       "ingredients": [
         "Steak",
         "Tortilla",
@@ -209,6 +218,7 @@
       "category": "Sides",
       "veg": true,
       "description": "Fresh guacamole and tortilla chips.",
+      "image": "/images/dishes/chips-and-guacamole.png",
       "ingredients": [
         "Avocado",
         "Lime",
@@ -223,6 +233,7 @@
       "category": "Mains",
       "veg": true,
       "description": "Quinoa, squash and greens.",
+      "image": "/images/dishes/harvest-bowl.png",
       "ingredients": [
         "Quinoa",
         "Squash",
@@ -237,6 +248,7 @@
       "category": "Drinks",
       "veg": true,
       "description": "Fresh squeezed.",
+      "image": "/images/dishes/lemonade.png",
       "ingredients": [
         "Lemon",
         "Water",
@@ -251,6 +263,7 @@
       "category": "Mains",
       "veg": false,
       "description": "Brined fried chicken with pickles.",
+      "image": "/images/dishes/fried-chicken-basket.png",
       "ingredients": [
         "Chicken",
         "Flour",
@@ -265,6 +278,7 @@
       "category": "Sides",
       "veg": true,
       "description": "Warm biscuit with honey butter.",
+      "image": "/images/dishes/buttermilk-biscuit.png",
       "ingredients": [
         "Flour",
         "Buttermilk",
