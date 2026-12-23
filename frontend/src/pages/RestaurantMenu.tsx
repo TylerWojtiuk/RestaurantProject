@@ -8,6 +8,7 @@ import { getRestaurantById } from "../services/restaurantService";
 import { getDishesByRestaurantId } from "../services/dishService";
 
 import "./RestaurantMenu.css";
+import MenuItemCard from "../components/MenuItemCard";
 
 export default function RestaurantMenu() {
 
@@ -168,13 +169,51 @@ export default function RestaurantMenu() {
 
             {/* Restaurant information */}
 
-            <h1>{restaurant.name}</h1>
+            {/* Restaurant banner */}
 
-            <p>{restaurant.cuisine}</p>
+            <section className="restaurant-menu-banner">
 
-            <p>{restaurant.description}</p>
+                <img
+                    className="restaurant-banner-image"
+                    src={restaurant.image}
+                    alt={restaurant.name}
+                />
 
-            <p>Rating: {restaurant.rating}</p>
+                <div className="restaurant-banner-overlay">
+
+                    <div className="restaurant-banner-content">
+
+                        <span className="restaurant-menu-label">
+                            02 / MENU
+                        </span>
+
+                        <h1>{restaurant.name}</h1>
+
+                        <p>{restaurant.cuisine}</p>
+
+                        <p>{restaurant.description}</p>
+
+                        <div className="restaurant-banner-info">
+
+                            <span>
+                                ★ {restaurant.rating.toFixed(1)}
+                            </span>
+
+                            <span>
+                                {restaurant.deliveryMin}–{restaurant.deliveryMax} min
+                            </span>
+
+                            <span>
+                                ${restaurant.deliveryFee.toFixed(2)} delivery
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
 
             <h2 className="menu-heading">Menu</h2>
 
@@ -315,33 +354,20 @@ export default function RestaurantMenu() {
 
             {/* Display filtered and sorted dishes */}
 
-            {sortedDishes.map(dish => (
+ {/* Display filtered and sorted dishes */}
 
-                <div key={dish.id}>
+<div className="menu-items-grid">
 
-                    <h3>{dish.name}</h3>
+    {sortedDishes.map(dish => (
 
-                    <p>{dish.description}</p>
+        <MenuItemCard
+            key={dish.id}
+            dish={dish}
+        />
 
-                    <p>Category: {dish.category}</p>
+    ))}
 
-                    <p>
-                        {dish.veg
-                            ? "Vegetarian"
-                            : "Non-Vegetarian"}
-                    </p>
-
-                    <p>${dish.price.toFixed(2)}</p>
-
-                    <Link to={`/dishes/${dish.id}`}>
-                        View Details
-                    </Link>
-
-                    <hr />
-
-                </div>
-
-            ))}
+</div>
 
         </main>
     );
