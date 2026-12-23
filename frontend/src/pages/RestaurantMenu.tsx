@@ -7,6 +7,8 @@ import { Dish } from "../types/Dish";
 import { getRestaurantById } from "../services/restaurantService";
 import { getDishesByRestaurantId } from "../services/dishService";
 
+import "./RestaurantMenu.css";
+
 export default function RestaurantMenu() {
 
     const { id } = useParams();
@@ -156,7 +158,9 @@ export default function RestaurantMenu() {
     }
 
     return (
-        <main>
+        <main className="restaurant-menu-page">
+
+            {/* Back navigation */}
 
             <Link to="/restaurants">
                 Back to Restaurants
@@ -172,15 +176,33 @@ export default function RestaurantMenu() {
 
             <p>Rating: {restaurant.rating}</p>
 
-            <h2>Menu</h2>
+            <h2 className="menu-heading">Menu</h2>
 
             {/* Search bar */}
 
             <div className="menu-search">
 
+                <svg
+                    className="menu-search-icon"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                >
+                    <circle cx="11" cy="11" r="7" />
+                    <line x1="16" y1="16" x2="21" y2="21" />
+                </svg>
+
                 <input
                     type="text"
                     placeholder="Search dishes..."
+                    aria-label="Search dishes"
                     value={searchQuery}
                     onChange={event =>
                         setSearchQuery(event.target.value)
@@ -189,9 +211,11 @@ export default function RestaurantMenu() {
 
             </div>
 
-            {/* Category buttons */}
+            {/* Filters and sorting */}
 
-            <div className="menu-categories">
+            <div className="menu-controls">
+
+                {/* Category buttons */}
 
                 {categories.map(category => (
 
@@ -199,44 +223,40 @@ export default function RestaurantMenu() {
                         key={category}
                         className={
                             selectedCategory === category
-                                ? "category-button active"
-                                : "category-button"
+                                ? "menu-filter-button active"
+                                : "menu-filter-button"
                         }
+                        aria-pressed={selectedCategory === category}
                         onClick={() =>
                             setSelectedCategory(category)
                         }
                     >
-                        {category}
+                        {category === "All" ? "All dishes" : category}
                     </button>
 
                 ))}
 
-            </div>
+                {/* Vegetarian filter */}
 
-            {/* Vegetarian filter */}
-
-            <label className="vegetarian-filter">
-
-                <input
-                    type="checkbox"
-                    checked={vegetarianOnly}
-                    onChange={event =>
-                        setVegetarianOnly(event.target.checked)
+                <button
+                    className={
+                        vegetarianOnly
+                            ? "menu-filter-button active"
+                            : "menu-filter-button"
                     }
-                />
+                    aria-pressed={vegetarianOnly}
+                    onClick={() =>
+                        setVegetarianOnly(!vegetarianOnly)
+                    }
+                >
+                    Vegetarian
+                </button>
 
-                Vegetarian Only
-
-            </label>
-
-            {/* Sorting dropdown */}
-
-            <div className="menu-sort">
-
-                <label htmlFor="sortBy">Sort by: </label>
+                {/* Sorting dropdown */}
 
                 <select
-                    id="sortBy"
+                    className="menu-sort-select"
+                    aria-label="Sort dishes"
                     value={sortBy}
                     onChange={event =>
                         setSortBy(event.target.value)
@@ -244,7 +264,7 @@ export default function RestaurantMenu() {
                 >
 
                     <option value="default">
-                        Default
+                        Sort: Recommended
                     </option>
 
                     <option value="price-low">
@@ -263,17 +283,23 @@ export default function RestaurantMenu() {
 
             </div>
 
-            {/* Reset filters button */}
+            {/* Results counter and reset button */}
 
-            <button onClick={resetFilters}>
-                Reset Filters
-            </button>
+            <div className="menu-results">
 
-            {/* Results counter */}
+                <p>
+                    {sortedDishes.length}
+                    {sortedDishes.length === 1 ? " dish" : " dishes"}
+                </p>
 
-            <p>
-                Showing {sortedDishes.length} of {dishes.length} dishes
-            </p>
+                <button
+                    className="menu-reset-button"
+                    onClick={resetFilters}
+                >
+                    Reset Filters
+                </button>
+
+            </div>
 
             {/* Empty menu message */}
 
