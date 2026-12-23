@@ -1,0 +1,6 @@
+.confirmed { text-align: center; }
+.confirmed .card { padding: 36px 18px; }
+.confirmed .check { width: 52px; height: 52px; margin: 0 auto; display: grid; place-items: center; border-radius: 10px; background: var(--line); color: var(--pink); font-size: 1.5rem; }
+.confirmed .number { display: table; margin: 0 auto 16px; padding: 8px 12px; border-radius: 6px; background: var(--bg); font-size: .75rem; font-weight: 700; text-transform: uppercase; }
+.confirmed .home-link { display: inline-block; padding: 12px 16px; border-radius: 8px; background: var(--pink); color: #121212; font-weight: 700; }
+.confirmed .caption { font-size: .7rem; font-weight: 700; text-transform: uppercase; margin-top: 20px; }
