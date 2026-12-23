@@ -3,30 +3,68 @@
     {
       "id": 1,
       "name": "Smash Club",
-      "cuisine": "Burgers",
+      "cuisine": "American",
+      "category": "Burgers",
       "rating": 4.8,
-      "description": "Crispy smashed burgers and fries."
+      "deliveryMin": 25,
+      "deliveryMax": 35,
+      "deliveryFee": 2.49,
+      "image": "/images/smash-club.jpg"
     },
     {
       "id": 2,
-      "name": "Slice After Dark",
-      "cuisine": "Pizza",
-      "rating": 4.6,
-      "description": "Late night pizza by the pie."
+      "name": "Ember & Dough",
+      "cuisine": "Italian",
+      "category": "Pizza",
+      "rating": 4.7,
+      "deliveryMin": 30,
+      "deliveryMax": 40,
+      "deliveryFee": 1.99,
+      "image": "/images/ember-dough.jpg"
     },
     {
       "id": 3,
-      "name": "Neon Noodle",
-      "cuisine": "Asian",
-      "rating": 4.5,
-      "description": "Noodles and rice bowls."
+      "name": "Midnight Ramen",
+      "cuisine": "Japanese",
+      "category": "Ramen",
+      "rating": 4.9,
+      "deliveryMin": 25,
+      "deliveryMax": 40,
+      "deliveryFee": 2.99,
+      "image": "/images/midnight-ramen.jpg"
     },
     {
       "id": 4,
-      "name": "Green Hour",
-      "cuisine": "Healthy",
-      "rating": 4.2,
-      "description": "Fresh salads and grain bowls."
+      "name": "Tacos Coyote",
+      "cuisine": "Mexican",
+      "category": "Tacos",
+      "rating": 4.8,
+      "deliveryMin": 20,
+      "deliveryMax": 30,
+      "deliveryFee": 1.99,
+      "image": "/images/tacos-coyote.jpg"
+    },
+    {
+      "id": 5,
+      "name": "Fieldwork Kitchen",
+      "cuisine": "Vegetarian",
+      "category": "Bowls",
+      "rating": 4.6,
+      "deliveryMin": 25,
+      "deliveryMax": 35,
+      "deliveryFee": 2.49,
+      "image": "/images/fieldwork-kitchen.jpg"
+    },
+    {
+      "id": 6,
+      "name": "Bird & Brine",
+      "cuisine": "American",
+      "category": "Fried chicken",
+      "rating": 4.7,
+      "deliveryMin": 30,
+      "deliveryMax": 45,
+      "deliveryFee": 2.99,
+      "image": "/images/bird-brine.jpg"
     }
   ],
   "dishes": [
@@ -34,109 +72,204 @@
       "id": 1,
       "restaurantId": 1,
       "name": "Double Smash",
-      "description": "Smashed beef, American cheese and pickles.",
       "price": 12.5,
       "category": "Mains",
-      "veg": false
+      "veg": false,
+      "description": "Smashed beef, American cheese and pickles.",
+      "ingredients": [
+        "Beef",
+        "American cheese",
+        "Pickles",
+        "Potato bun"
+      ]
     },
     {
       "id": 2,
       "restaurantId": 1,
       "name": "Parmesan Fries",
-      "description": "Crinkle cut fries with parmesan and parsley.",
       "price": 5.5,
       "category": "Sides",
-      "veg": true
+      "veg": true,
+      "description": "Crinkle cut fries with parmesan and parsley.",
+      "ingredients": [
+        "Potato",
+        "Parmesan",
+        "Parsley"
+      ]
     },
     {
       "id": 3,
       "restaurantId": 1,
-      "name": "Vanilla Shake",
-      "description": "Thick vanilla milkshake.",
-      "price": 6.0,
-      "category": "Drinks",
-      "veg": true
+      "name": "Hot Honey Chicken",
+      "price": 11.5,
+      "category": "Mains",
+      "veg": false,
+      "description": "Fried chicken with hot honey and slaw.",
+      "ingredients": [
+        "Chicken",
+        "Hot honey",
+        "Slaw",
+        "Potato bun"
+      ]
     },
     {
       "id": 4,
       "restaurantId": 2,
       "name": "Margherita Pizza",
-      "description": "Tomato, mozzarella and basil.",
-      "price": 14.0,
+      "price": 14,
       "category": "Mains",
-      "veg": true
+      "veg": true,
+      "description": "Tomato, mozzarella and basil.",
+      "ingredients": [
+        "Dough",
+        "Tomato",
+        "Mozzarella",
+        "Basil"
+      ]
     },
     {
       "id": 5,
       "restaurantId": 2,
       "name": "Pepperoni Pizza",
-      "description": "Pepperoni and mozzarella.",
-      "price": 16.0,
+      "price": 16,
       "category": "Mains",
-      "veg": false
+      "veg": false,
+      "description": "Pepperoni and mozzarella.",
+      "ingredients": [
+        "Dough",
+        "Tomato",
+        "Mozzarella",
+        "Pepperoni"
+      ]
     },
     {
       "id": 6,
       "restaurantId": 2,
       "name": "Garlic Knots",
-      "description": "Buttery knots with marinara.",
       "price": 6.5,
       "category": "Sides",
-      "veg": true
+      "veg": true,
+      "description": "Buttery knots with marinara.",
+      "ingredients": [
+        "Dough",
+        "Garlic",
+        "Butter",
+        "Marinara"
+      ]
     },
     {
       "id": 7,
       "restaurantId": 3,
       "name": "Spicy Chicken Ramen",
-      "description": "Chicken, egg and chili broth.",
-      "price": 15.0,
+      "price": 15,
       "category": "Mains",
-      "veg": false
+      "veg": false,
+      "description": "Chicken, egg and chili broth.",
+      "ingredients": [
+        "Noodles",
+        "Chicken",
+        "Egg",
+        "Chili"
+      ]
     },
     {
       "id": 8,
       "restaurantId": 3,
-      "name": "Vegetable Pad Thai",
-      "description": "Rice noodles, tofu and peanuts.",
-      "price": 13.5,
-      "category": "Mains",
-      "veg": true
+      "name": "Vegetable Gyoza",
+      "price": 7,
+      "category": "Sides",
+      "veg": true,
+      "description": "Pan fried vegetable dumplings.",
+      "ingredients": [
+        "Cabbage",
+        "Mushroom",
+        "Wrapper"
+      ]
     },
     {
       "id": 9,
-      "restaurantId": 3,
-      "name": "Thai Iced Tea",
-      "description": "Sweet tea with cream.",
-      "price": 4.5,
-      "category": "Drinks",
-      "veg": true
+      "restaurantId": 4,
+      "name": "Carne Asada Tacos",
+      "price": 11,
+      "category": "Mains",
+      "veg": false,
+      "description": "Grilled steak with onion and cilantro.",
+      "ingredients": [
+        "Steak",
+        "Tortilla",
+        "Onion",
+        "Cilantro"
+      ]
     },
     {
       "id": 10,
       "restaurantId": 4,
-      "name": "Chicken Caesar",
-      "description": "Romaine, chicken and parmesan.",
-      "price": 12.0,
-      "category": "Mains",
-      "veg": false
+      "name": "Chips and Guacamole",
+      "price": 6,
+      "category": "Sides",
+      "veg": true,
+      "description": "Fresh guacamole and tortilla chips.",
+      "ingredients": [
+        "Avocado",
+        "Lime",
+        "Tortilla chips"
+      ]
     },
     {
       "id": 11,
-      "restaurantId": 4,
+      "restaurantId": 5,
       "name": "Harvest Bowl",
-      "description": "Quinoa, squash and greens.",
       "price": 11.5,
       "category": "Mains",
-      "veg": true
+      "veg": true,
+      "description": "Quinoa, squash and greens.",
+      "ingredients": [
+        "Quinoa",
+        "Squash",
+        "Greens"
+      ]
     },
     {
       "id": 12,
-      "restaurantId": 4,
+      "restaurantId": 5,
       "name": "Lemonade",
-      "description": "Fresh squeezed.",
       "price": 3.5,
       "category": "Drinks",
-      "veg": true
+      "veg": true,
+      "description": "Fresh squeezed.",
+      "ingredients": [
+        "Lemon",
+        "Water",
+        "Sugar"
+      ]
+    },
+    {
+      "id": 13,
+      "restaurantId": 6,
+      "name": "Fried Chicken Basket",
+      "price": 13,
+      "category": "Mains",
+      "veg": false,
+      "description": "Brined fried chicken with pickles.",
+      "ingredients": [
+        "Chicken",
+        "Flour",
+        "Pickles"
+      ]
+    },
+    {
+      "id": 14,
+      "restaurantId": 6,
+      "name": "Buttermilk Biscuit",
+      "price": 3,
+      "category": "Sides",
+      "veg": true,
+      "description": "Warm biscuit with honey butter.",
+      "ingredients": [
+        "Flour",
+        "Buttermilk",
+        "Honey butter"
+      ]
     }
   ]
 }

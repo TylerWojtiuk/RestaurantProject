@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import type { Restaurant } from "../types/Restaurant";
 import RestaurantCard from "./RestaurantCard";
 
@@ -6,21 +7,13 @@ interface RestaurantGridProps {
     onReset: () => void;
 }
 
-export default function RestaurantGrid({
-                                           restaurants,
-                                           onReset
-                                       }: RestaurantGridProps) {
-
+export default function RestaurantGrid({ restaurants, onReset }: RestaurantGridProps) {
     if (restaurants.length === 0) {
         return (
             <div className="restaurant-empty">
                 <h2>No restaurants found</h2>
                 <p>Try a different search or filter.</p>
-
-                <button
-                    className="restaurant-pill"
-                    onClick={onReset}
-                >
+                <button className="restaurant-pill" onClick={onReset}>
                     Clear filters
                 </button>
             </div>
@@ -30,10 +23,13 @@ export default function RestaurantGrid({
     return (
         <div className="restaurant-grid">
             {restaurants.map(restaurant => (
-                <RestaurantCard
+                <Link
                     key={restaurant.id}
-                    restaurant={restaurant}
-                />
+                    to={`/restaurants/${restaurant.id}`}
+                    style={{ color: "inherit" }}
+                >
+                    <RestaurantCard restaurant={restaurant} />
+                </Link>
             ))}
         </div>
     );

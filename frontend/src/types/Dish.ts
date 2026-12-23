@@ -6,4 +6,6 @@ export interface Dish {
     price: number;
     category: string;
     veg: boolean;
+    ingredients?: string[];
+    image?: string;
 }
