@@ -1,52 +1,9 @@
-import { CSSProperties, useState } from "react";
+import { CSSProperties, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useCart } from "../context/CartContext";
-
-interface Dish {
-  id: number;
-  restaurantId: number;
-  restaurant: string;
-  name: string;
-  description: string;
-  price: number;
-  ingredients: string[];
-  tags: string[];
-  image?: string;
-}
-
-// Sample dishes. Replace with GET /api/dishes/:id once the backend is ready.
-const dishes: Dish[] = [
-  {
-    id: 1,
-    restaurantId: 1,
-    restaurant: "Smash Club",
-    name: "Double Smash",
-    description: "Two thin beef patties with crisp edges, American cheese and house sauce on a soft potato bun.",
-    price: 12.5,
-    ingredients: ["Beef", "American cheese", "Pickles", "Onion", "House sauce", "Potato bun"],
-    tags: ["Popular"],
-  },
-  {
-    id: 2,
-    restaurantId: 1,
-    restaurant: "Smash Club",
-    name: "Parmesan Fries",
-    description: "Thin-cut fries, fried twice and tossed with parmesan, garlic and parsley.",
-    price: 5.5,
-    ingredients: ["Potato", "Parmesan", "Garlic", "Parsley"],
-    tags: [],
-  },
-  {
-    id: 3,
-    restaurantId: 1,
-    restaurant: "Smash Club",
-    name: "Hot Honey Chicken",
-    description: "Fried chicken thigh with hot honey, slaw and pickles on a soft potato bun.",
-    price: 11.5,
-    ingredients: ["Chicken", "Hot honey", "Cabbage slaw", "Pickles", "Potato bun"],
-    tags: ["Spicy"],
-  },
-];
+import { getDishById } from "../services/dishService";
+import { getRestaurantById } from "../services/restaurantService";
+import type { Dish } from "../types/Dish";
 
 const MAX_QUANTITY = 20;
 const money = (n: number) => `$${n.toFixed(2)}`;
@@ -65,15 +22,36 @@ const stepButton: CSSProperties = {
 export default function DishDetails() {
   const { id } = useParams();
   const { addItem } = useCart();
+  const [dish, setDish] = useState<Dish | null>(null);
+  const [restaurantName, setRestaurantName] = useState("");
+  const [loading, setLoading] = useState(true);
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
 
-  const dish = dishes.find((d) => d.id === Number(id));
+  useEffect(() => {
+    const load = async () => {
+      setLoading(true);
+      try {
+        const found = await getDishById(Number(id));
+        setDish(found);
+        const restaurant = await getRestaurantById(found.restaurantId);
+        setRestaurantName(restaurant.name);
+      } catch {
+        setDish(null);
+      } finally {
+        setLoading(false);
+      }
+    };
+    load();
+  }, [id]);
+
+  if (loading) return <main className="page"><p>Loading dish...</p></main>;
 
   if (!dish) {
     return (
       <main className="page">
-        <h1>Dish not found</h1>
+        <h1>Dish not available</h1>
+        <p className="muted">It may not exist, or the server isn’t running.</p>
         <Link to="/restaurants">Browse restaurants</Link>
       </main>
     );
@@ -100,17 +78,20 @@ export default function DishDetails() {
   return (
     <main className="page">
       <Link to={`/restaurants/${dish.restaurantId}`}>← Back to menu</Link>
-      <p className="step">{dish.restaurant}</p>
+      <p className="step">{restaurantName}</p>
       <h1>{dish.name}</h1>
-      {dish.tags.length > 0 && <p className="muted">{dish.tags.join(", ")}</p>}
 
       <div className="layout">
         <section className="card">
           {dish.image && <img src={dish.image} alt={dish.name} style={{ width: "100%", borderRadius: 8 }} />}
           <h2>About this dish</h2>
           <p style={{ lineHeight: 1.5 }}>{dish.description}</p>
-          <h3>Ingredients</h3>
-          <p className="muted">{dish.ingredients.join(", ")}</p>
+          {dish.ingredients && (
+            <>
+              <h3>Ingredients</h3>
+              <p className="muted">{dish.ingredients.join(", ")}</p>
+            </>
+          )}
         </section>
 
         <aside className="card">
@@ -121,36 +102,18 @@ export default function DishDetails() {
           <div className="row" style={{ alignItems: "center", marginBottom: 18 }}>
             <span>Quantity</span>
             <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-              <button
-                type="button"
-                style={stepButton}
-                aria-label="Decrease quantity"
-                disabled={quantity === 1}
-                onClick={() => changeQuantity(quantity - 1)}
-              >
-                −
-              </button>
+              <button type="button" style={stepButton} aria-label="Decrease quantity"
+                disabled={quantity === 1} onClick={() => changeQuantity(quantity - 1)}>−</button>
               <span aria-live="polite">{quantity}</span>
-              <button
-                type="button"
-                style={stepButton}
-                aria-label="Increase quantity"
-                disabled={quantity === MAX_QUANTITY}
-                onClick={() => changeQuantity(quantity + 1)}
-              >
-                +
-              </button>
+              <button type="button" style={stepButton} aria-label="Increase quantity"
+                disabled={quantity === MAX_QUANTITY} onClick={() => changeQuantity(quantity + 1)}>+</button>
             </div>
           </div>
           <button type="button" className="primary" onClick={handleAdd}>
             Add to cart, {money(dish.price * quantity)}
           </button>
           <p role="status">
-            {added && (
-              <>
-                Added to your cart. <Link to="/cart">View cart</Link>
-              </>
-            )}
+            {added && <>Added to your cart. <Link to="/cart">View cart</Link></>}
           </p>
         </aside>
       </div>

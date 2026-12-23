@@ -1,12 +1,14 @@
 import { useState } from "react";
 import RestaurantFilters from "../components/RestaurantFilter";
 import RestaurantGrid from "../components/RestaurantGrid";
-import { restaurants } from "../data/restaurantData";
+import useRestaurants from "../hooks/useRestaurants";
 import type { RestaurantSort } from "../types/Restaurant";
 
 import "../styles/Restaurants.css";
 
 export default function Restaurants() {
+
+  const { restaurants, loading, error } = useRestaurants();
 
   const [search, setSearch] = useState("");
 
@@ -66,6 +68,9 @@ export default function Restaurants() {
     setHighRating(false);
     setSort("recommended");
   }
+
+  if (loading) return <p>Loading restaurants...</p>;
+  if (error) return <p>{error}</p>;
 
   return (
       <main className="restaurants-page">
