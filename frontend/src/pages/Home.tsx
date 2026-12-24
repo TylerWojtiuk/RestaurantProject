@@ -66,10 +66,10 @@ export default function Home() {
             </div>
           </section>
 
-          <section className="showcase-section">
+          <section className="showcase-section" aria-labelledby="top-rated-heading">
             <div className="showcase-container">
               <div className="showcase-header">
-                <div><span className="showcase-eyebrow">01 / THE LOCAL EDIT</span><h2>Brooklyn favorites</h2><p className="showcase-subtitle">Discover our highest-rated restaurants.</p></div>
+                <div><span className="showcase-eyebrow">01 / THE LOCAL EDIT</span><h2 id="top-rated-heading">Brooklyn favorites</h2><p className="showcase-subtitle">Discover our highest-rated restaurants.</p></div>
                 <Link to="/restaurants?sort=rating" className="view-all-btn">View all <span aria-hidden="true">→</span></Link>
               </div>
               <div className="restaurant-showcase-grid">
@@ -89,10 +89,10 @@ export default function Home() {
             </div>
           </section>
 
-          <section className="showcase-section">
+          <section className="showcase-section" aria-labelledby="fastest-delivery-heading">
             <div className="showcase-container">
               <div className="showcase-header">
-                <div><span className="showcase-eyebrow">02 / QUICK BITES</span><h2>Good food. Less waiting.</h2><p className="showcase-subtitle">Explore restaurants with the shortest estimated delivery times.</p></div>
+                <div><span className="showcase-eyebrow">02 / QUICK BITES</span><h2 id="fastest-delivery-heading">Good food. Less waiting.</h2><p className="showcase-subtitle">Explore restaurants with the shortest estimated delivery times.</p></div>
                 <Link to="/restaurants?sort=time" className="view-all-btn">View all <span aria-hidden="true">→</span></Link>
               </div>
               <div className="restaurant-showcase-grid">
