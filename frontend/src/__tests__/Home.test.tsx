@@ -1,5 +1,19 @@
-import { render, screen, within } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import {
+    render,
+    screen,
+    within,
+    waitFor,
+    act
+} from '@testing-library/react';
+
+import {
+    MemoryRouter,
+    Routes,
+    Route
+} from 'react-router-dom';
+
+import userEvent from '@testing-library/user-event';
+
 import Home from '../pages/Home';
 import { getAllRestaurants } from '../../src/services/restaurantService';
 import type { Restaurant } from '../types/Restaurant';
@@ -249,7 +263,145 @@ describe('Home page', () => {
         );
     });
 
+    test('View all links should have the correct sorting parameters', async () => {
 
+        // Arrange
+        render(
+            <MemoryRouter>
+                <Home />
+            </MemoryRouter>
+        );
 
+        // Act
+        const topRatedSection = screen.getByRole('region', {
+            name: /brooklyn favorites/i
+        });
+
+        const fastestSection = screen.getByRole('region', {
+            name: /good food/i
+        });
+
+        const topRatedLink = within(topRatedSection)
+            .getByRole('link', {
+                name: /view all/i
+            });
+
+        const fastestLink = within(fastestSection)
+            .getByRole('link', {
+                name: /view all/i
+            });
+
+        // Assert
+        expect(topRatedLink).toHaveAttribute(
+            'href', '/restaurants?sort=rating'
+        );
+
+        expect(fastestLink).toHaveAttribute(
+            'href', '/restaurants?sort=time'
+        );
+
+        expect(screen.getAllByRole('link', {
+            name: /view all/i
+        })).toHaveLength(2);
+
+        await act(async () => {});
+    });
+
+    test('Home should handle a failed restaurant API request', async () => {
+
+        // Arrange
+        const error = new Error('Network error');
+
+        const consoleSpy = jest
+            .spyOn(console, 'error')
+            .mockImplementation(() => {});
+
+        (getAllRestaurants as jest.Mock)
+            .mockRejectedValue(error);
+
+        try {
+            render(
+                <MemoryRouter>
+                    <Home />
+                </MemoryRouter>
+            );
+
+            // Act
+            await waitFor(() => {
+                expect(consoleSpy).toHaveBeenCalledWith(
+                    'Error loading restaurants:',
+                    error
+                );
+            });
+
+            const topRatedSection = screen.getByRole('region', {
+                name: /brooklyn favorites/i
+            });
+
+            const fastestSection = screen.getByRole('region', {
+                name: /good food/i
+            });
+
+            // Assert
+            expect(within(topRatedSection)
+                .getAllByRole('link')).toHaveLength(1);
+
+            expect(within(fastestSection)
+                .getAllByRole('link')).toHaveLength(1);
+
+            expect(screen.getByRole('link', {
+                name: /explore restaurants/i
+            })).toBeInTheDocument();
+
+        } finally {
+            consoleSpy.mockRestore();
+        }
+    });
+
+    test('Home should handle an empty restaurant array', async () => {
+
+        // Arrange
+        (getAllRestaurants as jest.Mock)
+            .mockResolvedValue([]);
+
+        await act(async () => {
+            render(
+                <MemoryRouter>
+                    <Home />
+                </MemoryRouter>
+            );
+        });
+
+        // Act
+        const topRatedSection = screen.getByRole('region', {
+            name: /brooklyn favorites/i
+        });
+
+        const fastestSection = screen.getByRole('region', {
+            name: /good food/i
+        });
+
+        const topRatedLinks = within(topRatedSection)
+            .getAllByRole('link');
+
+        const fastestLinks = within(fastestSection)
+            .getAllByRole('link');
+
+        // Assert
+        expect(topRatedLinks).toHaveLength(1);
+        expect(fastestLinks).toHaveLength(1);
+
+        expect(topRatedLinks[0]).toHaveAttribute(
+            'href', '/restaurants?sort=rating'
+        );
+
+        expect(fastestLinks[0]).toHaveAttribute(
+            'href', '/restaurants?sort=time'
+        );
+
+        expect(screen.getByRole('link', {
+            name: /find your next meal/i
+        })).toBeInTheDocument();
+    });
 
 })
