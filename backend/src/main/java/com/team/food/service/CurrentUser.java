@@ -2,8 +2,10 @@ package com.team.food.service;
 
 import com.team.food.model.User;
 import com.team.food.repository.UserRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class CurrentUser {
@@ -13,11 +15,10 @@ public class CurrentUser {
         this.users = users;
     }
 
-    // TEMPORARY: falls back to the test user until JWT login exists. Remove the fallback then.
     public User get() {
         var auth = SecurityContextHolder.getContext().getAuthentication();
         String email = auth == null ? "" : auth.getName();
         return users.findByEmail(email)
-                .orElseGet(() -> users.findByEmail("test@example.com").orElseThrow());
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
     }
 }
